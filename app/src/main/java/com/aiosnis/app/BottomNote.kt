@@ -53,16 +53,16 @@ class BottomNote(private val ctx: Context) {
         }
         view = root
 
-        // Springs up with a small tilt, then settles.
+        // Slides up with a slight tilt, then settles.
         root.alpha = 0f
-        root.translationY = 90 * density
-        root.rotation = -3f
+        root.translationY = 70 * density
+        root.rotation = -1.5f
         root.animate()
             .alpha(1f)
             .translationY(0f)
             .rotation(0f)
             .setDuration(480)
-            .setInterpolator(OvershootInterpolator(1.6f))
+            .setInterpolator(OvershootInterpolator(1.1f))
             .start()
 
         // The status dot blinks like a warning light.

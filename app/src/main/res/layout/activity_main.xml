@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -63,7 +64,7 @@
                     android:paddingTop="6dp"
                     android:paddingEnd="12dp"
                     android:paddingBottom="6dp"
-                    android:rotation="-8"
+                    android:rotation="-5"
                     android:text="@string/sticker"
                     android:textColor="@color/ink"
                     android:textSize="13sp"
@@ -78,6 +79,22 @@
                 android:text="@string/full_name"
                 android:textColor="@color/muted" />
 
+            <TextView
+                android:id="@+id/startBtn"
+                style="@style/Btn.Lime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/start" />
+
+            <TextView
+                android:id="@+id/statusLine"
+                style="@style/Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center" />
+
             <!-- The stat -->
             <LinearLayout
                 style="@style/Block"
@@ -90,8 +107,8 @@
                     android:fontFamily="sans-serif-condensed"
                     android:lineSpacingMultiplier="0.85"
                     android:text="@string/stat_big"
-                    android:textColor="@color/ink"
-                    android:textSize="76sp"
+                    android:textColor="@color/coral"
+                    android:textSize="64sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -99,8 +116,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/stat_body"
-                    android:textColor="@color/ink" />
+                    android:text="@string/stat_body" />
             </LinearLayout>
 
             <!-- Why -->
@@ -113,14 +129,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/why_title"
-                    android:textColor="@color/lime" />
+                    android:textColor="@color/blue_soft" />
 
                 <TextView
                     style="@style/Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/why_body"
-                    android:textColor="@color/paper" />
+                    android:text="@string/why_body" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -129,7 +144,7 @@
                     android:fontFamily="serif"
                     android:text="@string/why_quote"
                     android:textColor="@color/lime"
-                    android:textSize="24sp"
+                    android:textSize="21sp"
                     android:textStyle="bold|italic" />
             </LinearLayout>
 
@@ -143,14 +158,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/what_title"
-                    android:textColor="@color/ink" />
+                    android:textColor="@color/lime" />
 
                 <TextView
                     style="@style/Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/what_body"
-                    android:textColor="@color/ink" />
+                    android:text="@string/what_body" />
             </LinearLayout>
 
             <!-- How -->
@@ -290,18 +304,18 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/never_title"
-                    android:textColor="@color/ink" />
+                    android:textColor="@color/lilac" />
 
                 <TextView
                     style="@style/Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/never_body"
-                    android:textColor="@color/ink" />
+                    android:text="@string/never_body" />
             </LinearLayout>
 
             <!-- Setup -->
             <TextView
+                android:id="@+id/setup"
                 style="@style/Big"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -506,27 +520,11 @@
             </LinearLayout>
 
             <TextView
-                android:id="@+id/startBtn"
-                style="@style/Btn.Lime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
-                android:text="@string/start" />
-
-            <TextView
-                android:id="@+id/statusLine"
-                style="@style/Small"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center" />
-
-            <TextView
                 android:id="@+id/demoBtn"
                 style="@style/Btn.Outline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="26dp"
                 android:text="@string/demo" />
 
             <TextView

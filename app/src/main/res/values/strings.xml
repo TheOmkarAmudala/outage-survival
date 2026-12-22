@@ -3,7 +3,7 @@
     <string name="app_name">Outage Survival</string>
 
     <!-- Main screen -->
-    <string name="kicker">AIOSNIS · v0.2</string>
+    <string name="kicker">AIOSNIS · v0.3</string>
     <string name="headline_a">Is it me,\n</string>
     <string name="headline_b">or is it </string>
     <string name="headline_c">them?</string>
@@ -44,7 +44,7 @@
     <string name="start">Start watching</string>
     <string name="stop">Stop watching</string>
     <string name="demo">Show me a sample note</string>
-    <string name="status_needs_perms">Turn on both permissions to start.</string>
+    <string name="status_needs_perms">Turn on the two permissions below to start.</string>
     <string name="status_ready">Ready. Start it once and it keeps running in the background.</string>
     <string name="status_running">Watching in the background. You can close this screen.</string>
     <string name="demo_needs_overlay">Allow \"Display over other apps\" to see the sample note.</string>
@@ -78,7 +78,8 @@
     <string name="sim_row">Simulator mode</string>
     <string name="sim_on">On: the note shows every time a chosen app opens.</string>
     <string name="sim_off">Off: the note shows only when your internet or the app\'s server is really slow.</string>
-    <string name="status_needs_apps">Choose at least one app to watch.</string>
+    <string name="finish_setup_first">Finish the setup steps below first.</string>
+    <string name="status_needs_apps">Choose at least one app below to start.</string>
 
     <!-- Picker screen -->
     <string name="picker_kicker">CHOOSE APPS</string>

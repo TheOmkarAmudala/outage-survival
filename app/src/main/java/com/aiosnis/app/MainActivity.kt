@@ -1,8 +1,6 @@
 package com.aiosnis.app
 
 import android.Manifest
-import android.animation.ObjectAnimator
-import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -22,6 +20,7 @@ import android.text.style.TypefaceSpan
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
+import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -31,7 +30,6 @@ class MainActivity : Activity() {
 
     private val main = Handler(Looper.getMainLooper())
     private var demoNote: BottomNote? = null
-    private var wiggle: ObjectAnimator? = null
 
     private lateinit var appsState: TextView
     private lateinit var appsBtn: TextView
@@ -61,7 +59,6 @@ class MainActivity : Activity() {
 
         findViewById<TextView>(R.id.headline).text = headline()
         findViewById<View>(R.id.ticker).isSelected = true // starts the marquee
-        startWiggle(findViewById(R.id.sticker))
         if (savedInstanceState == null) reveal(findViewById(R.id.content))
 
         findViewById<TextView>(R.id.watchList).text =
@@ -84,7 +81,6 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-        wiggle?.cancel()
         demoNote?.hide()
         super.onDestroy()
     }
@@ -108,16 +104,6 @@ class MainActivity : Activity() {
             RelativeSizeSpan(1.1f), ForegroundColorSpan(getColor(R.color.coral)),
         )
         return sb
-    }
-
-    /** The sticker rocks gently, like it's not stuck down properly. */
-    private fun startWiggle(sticker: View) {
-        wiggle = ObjectAnimator.ofFloat(sticker, View.ROTATION, -10f, -4f).apply {
-            duration = 1600
-            repeatCount = ValueAnimator.INFINITE
-            repeatMode = ValueAnimator.REVERSE
-            start()
-        }
     }
 
     /** Blocks slide up one after another when the screen opens. */
@@ -164,8 +150,7 @@ class MainActivity : Activity() {
 
         // Start button
         val ready = usage && overlay && chosen.isNotEmpty()
-        startBtn.isEnabled = ready || WatchService.running
-        startBtn.alpha = if (startBtn.isEnabled) 1f else 0.35f
+        startBtn.alpha = if (ready || WatchService.running) 1f else 0.6f
         startBtn.text = getString(if (WatchService.running) R.string.stop else R.string.start)
 
         statusLine.text = getString(
@@ -186,6 +171,15 @@ class MainActivity : Activity() {
 
     private fun toggleWatching() {
         val intent = Intent(this, WatchService::class.java)
+        val ready = Perms.hasUsageAccess(this) && Perms.hasOverlay(this) && Prefs.chosen(this).isNotEmpty()
+        if (!WatchService.running && !ready) {
+            // The button sits at the top, so take them down to the setup steps.
+            Toast.makeText(this, R.string.finish_setup_first, Toast.LENGTH_SHORT).show()
+            val scroll = findViewById<ScrollView>(R.id.scroll)
+            val setup = findViewById<View>(R.id.setup)
+            scroll.smoothScrollTo(0, setup.top + (setup.parent as View).top)
+            return
+        }
         if (WatchService.running) {
             stopService(intent)
         } else {

@@ -9,13 +9,14 @@
     <color name="coral">#FF5B3A</color>
     <color name="cobalt">#3A5BFF</color>
     <color name="lilac">#B8A4FF</color>
-    <color name="muted">#8E8C96</color>
-    <color name="rule">#2C2C34</color>
+    <color name="muted">#C9C7D2</color>
+    <color name="blue_soft">#8EA2FF</color>
+    <color name="rule">#33333C</color>
     <color name="shadow">#000000</color>
 
     <!-- Names the code uses for states. -->
     <color name="accent">#FF5B3A</color>
     <color name="amber">#FFB020</color>
     <color name="ok">#C8FF2E</color>
-    <color name="note_muted">#8E8C96</color>
+    <color name="note_muted">#C9C7D2</color>
 </resources>
