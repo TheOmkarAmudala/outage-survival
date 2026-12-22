@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -27,6 +28,18 @@ class WatchService : Service() {
     private var lastPkg: String? = null
     private val lastWarned = HashMap<String, Long>()
 
+    private lateinit var nm: NotificationManager
+    private lateinit var openApp: PendingIntent
+
+    /** Once a second: measure the speed and refresh the notification. */
+    private val speedTick = object : Runnable {
+        override fun run() {
+            SpeedMeter.sample(FocusVpnService.activeApp)
+            runCatching { nm.notify(NOTE_ID, speedNotification()) }
+            main.postDelayed(this, 1000)
+        }
+    }
+
     private val tick = object : Runnable {
         override fun run() {
             poll()
@@ -40,6 +53,7 @@ class WatchService : Service() {
         note = BottomNote(applicationContext)
         goForeground()
         main.post(tick)
+        main.post(speedTick)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
@@ -47,6 +61,7 @@ class WatchService : Service() {
     override fun onDestroy() {
         running = false
         main.removeCallbacks(tick)
+        main.removeCallbacks(speedTick)
         note.hide()
         FocusVpnService.apply(this, null)
         worker.shutdownNow()
@@ -96,21 +111,16 @@ class WatchService : Service() {
     }
 
     private fun goForeground() {
-        val nm = getSystemService(NotificationManager::class.java)
+        nm = getSystemService(NotificationManager::class.java)
+        nm.deleteNotificationChannel(OLD_CHANNEL)
+        // Low importance: shows in the status bar, never makes a sound.
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_MIN)
+            NotificationChannel(CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW)
         )
-        val open = PendingIntent.getActivity(
+        openApp = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
-        val n: Notification = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle(getString(R.string.watching_title))
-            .setContentText(getString(R.string.watching_text))
-            .setContentIntent(open)
-            .setOngoing(true)
-            .build()
-
+        val n = speedNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(NOTE_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         } else {
@@ -118,12 +128,47 @@ class WatchService : Service() {
         }
     }
 
+    /** The always-on notification: live speed, and in Focus mode what it freed up. */
+    private fun speedNotification(): Notification {
+        val down = SpeedMeter.downBps
+        val builder = Notification.Builder(this, CHANNEL)
+            .setSmallIcon(Icon.createWithBitmap(SpeedMeter.icon(down)))
+            .setContentIntent(openApp)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setCategory(Notification.CATEGORY_STATUS)
+
+        val active = FocusVpnService.activeApp
+        if (active != null) {
+            val name = Apps.label(packageManager, active)
+            val paused = FocusVpnService.pausedLabels.size
+            val before = SpeedMeter.human(SpeedMeter.beforeBps)
+            builder
+                .setContentTitle(getString(R.string.speed_title_focus, name, SpeedMeter.human(down)))
+                .setContentText(getString(R.string.speed_text_focus, before, paused))
+                .setStyle(
+                    Notification.BigTextStyle().bigText(
+                        getString(R.string.speed_big_focus, before, name, paused, SpeedMeter.human(SpeedMeter.peakBps))
+                    )
+                )
+        } else {
+            builder
+                .setContentTitle(getString(R.string.speed_title, SpeedMeter.human(down), SpeedMeter.human(SpeedMeter.upBps)))
+                .setContentText(
+                    getString(if (Prefs.focus(this)) R.string.speed_text_waiting else R.string.watching_text)
+                )
+        }
+        return builder.build()
+    }
+
     companion object {
         @Volatile
         var running = false
             private set
 
-        private const val CHANNEL = "watch"
+        private const val CHANNEL = "speed"
+        private const val OLD_CHANNEL = "watch"
         private const val NOTE_ID = 1
         private const val POLL_MS = 1500L
 

@@ -48,6 +48,16 @@ internet back at once.
 Not included: exact per-app speed limits. That needs the app to forward every
 packet itself, which is a much bigger job.
 
+## Live speed (v0.5)
+While the app is watching, its notification shows the phone's download speed, and the
+status bar icon shows the number itself (for example "2.4 MB/s"). When Focus mode gives an
+important app the internet, the notification shows that app's speed, what background apps
+were using in the 10 seconds before, and the peak speed so far.
+
+Android only shares per-app traffic for the app's own traffic, so this is the whole
+phone's speed. While Focus mode is active, that's effectively the important app's speed,
+because every other app is paused.
+
 ## Two modes
 - **Simulator mode (on by default):** the note shows every time a chosen app opens.
   The suggested app is a similar one the person has installed (PhonePe -> Google Pay),

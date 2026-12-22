@@ -3,7 +3,7 @@
     <string name="app_name">Outage Survival</string>
 
     <!-- Main screen -->
-    <string name="kicker">AIOSNIS · v0.4</string>
+    <string name="kicker">AIOSNIS · v0.5</string>
     <string name="headline_a">Is it me,\n</string>
     <string name="headline_b">or is it </string>
     <string name="headline_c">them?</string>
@@ -51,7 +51,7 @@
     <string name="watch_list">Real checks know the servers of %1$s. For other apps it checks only your own connection.</string>
 
     <!-- Background notification -->
-    <string name="channel_name">Watching for outages</string>
+    <string name="channel_name">Live speed</string>
     <string name="watching_title">Watching for outages</string>
     <string name="watching_text">You\'ll get a short note if an app you open is down.</string>
 
@@ -122,4 +122,13 @@
     <string name="picker_kicker_focus">FOCUS MODE</string>
     <string name="picker_title_focus">Which apps are important?</string>
     <string name="picker_body_focus">When you open one of these, every other app\'s internet pauses until you leave it.</string>
+
+    <!-- Live speed -->
+    <string name="speed_title">↓ %1$s  ·  ↑ %2$s</string>
+    <string name="speed_text_waiting">Focus mode is on. Open an important app to give it all the internet.</string>
+    <string name="speed_title_focus">%1$s ↓ %2$s, all to itself</string>
+    <string name="speed_text_focus">Background apps were using %1$s. %2$d apps paused.</string>
+    <string name="speed_big_focus">Background apps were using %1$s before you opened %2$s. Focus mode paused %3$d apps, so that share now goes to %2$s. Peak so far: %4$s.</string>
+    <string name="focus_speed_idle">NOW ↓ %1$s</string>
+    <string name="focus_speed_active">NOW ↓ %1$s · BEFORE FOCUS, BACKGROUND USED %2$s</string>
 </resources>

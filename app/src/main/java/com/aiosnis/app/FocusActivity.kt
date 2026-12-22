@@ -1,8 +1,11 @@
 package com.aiosnis.app
 
+import android.Manifest
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.VpnService
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -21,6 +24,7 @@ class FocusActivity : Activity() {
     private lateinit var focusState: TextView
     private lateinit var focusLive: TextView
     private lateinit var focusPaused: TextView
+    private lateinit var focusSpeed: TextView
     private lateinit var importantState: TextView
     private lateinit var importantBtn: TextView
     private lateinit var usageList: LinearLayout
@@ -31,7 +35,7 @@ class FocusActivity : Activity() {
     private val liveTick = object : Runnable {
         override fun run() {
             showLive()
-            main.postDelayed(this, 1500)
+            main.postDelayed(this, 1000)
         }
     }
 
@@ -43,6 +47,7 @@ class FocusActivity : Activity() {
         focusState = findViewById(R.id.focusState)
         focusLive = findViewById(R.id.focusLive)
         focusPaused = findViewById(R.id.focusPaused)
+        focusSpeed = findViewById(R.id.focusSpeed)
         importantState = findViewById(R.id.importantState)
         importantBtn = findViewById(R.id.importantBtn)
         usageList = findViewById(R.id.usageList)
@@ -108,6 +113,12 @@ class FocusActivity : Activity() {
 
     private fun enable() {
         Prefs.setFocus(this, true)
+        // The live speed shows in the notification bar.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIFY)
+        }
         // The watcher notices when an important app opens.
         if (!WatchService.running) startForegroundService(Intent(this, WatchService::class.java))
         refresh()
@@ -148,6 +159,7 @@ class FocusActivity : Activity() {
     private fun showLive() {
         val active = FocusVpnService.activeApp
         val paused = FocusVpnService.pausedLabels
+        showSpeed(active)
         when {
             !Prefs.focus(this) -> {
                 focusLive.text = getString(R.string.focus_live_off)
@@ -166,6 +178,20 @@ class FocusActivity : Activity() {
                 val more = if (paused.size > 6) getString(R.string.focus_and_more, paused.size - 6) else ""
                 focusPaused.text = getString(R.string.focus_paused_list, paused.size, shown + more)
             }
+        }
+    }
+
+    private fun showSpeed(active: String?) {
+        if (!WatchService.running) {
+            focusSpeed.visibility = View.GONE
+            return
+        }
+        focusSpeed.visibility = View.VISIBLE
+        val now = SpeedMeter.human(SpeedMeter.downBps)
+        focusSpeed.text = if (active != null) {
+            getString(R.string.focus_speed_active, now, SpeedMeter.human(SpeedMeter.beforeBps))
+        } else {
+            getString(R.string.focus_speed_idle, now)
         }
     }
 
@@ -204,5 +230,6 @@ class FocusActivity : Activity() {
 
     companion object {
         private const val REQ_VPN = 41
+        private const val REQ_NOTIFY = 42
     }
 }
