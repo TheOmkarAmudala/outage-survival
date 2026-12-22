@@ -3,7 +3,8 @@
   const S = window.Sim;
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const CLS_COLOR = { critical: '#c8ff2e', essential: '#8ea2ff', best: '#b8a4ff' };
+  // One colour for trouble; everything else is ink and greys. Classes differ by fill.
+  const CLS_FILL = { critical: ['var(--ink)', 'var(--ink)'], essential: ['var(--soft)', 'var(--soft)'], best: ['var(--bg)', 'var(--soft)'] };
   const STRATS = ['baseline', 'smart'];
   const SVGNS = 'http://www.w3.org/2000/svg';
 
@@ -103,17 +104,17 @@
     const ph = el('g', { style: 'display:none', 'pointer-events': 'none' }, svg);
     parts.phone = {
       g: ph,
-      body: el('rect', { width: 2.6, height: 4.2, rx: 0.6, fill: '#c8ff2e' }, ph),
+      body: el('rect', { width: 2.6, height: 4.2, rx: 0.6, style: 'fill:var(--ink)' }, ph),
       label: el('text', { 'text-anchor': 'start' }, ph),
     };
-    parts.phone.label.style.fill = '#c8ff2e';
+    parts.phone.label.style.fill = 'var(--ink)';
     maps[k] = parts;
   }
 
   function loadColor(load) {
-    if (load > 0.9) return '#ff5b3a';
-    if (load > 0.6) return '#ffb020';
-    return '#6b6b78';
+    if (load > 0.9) return 'var(--red)';
+    if (load > 0.6) return 'var(--ink)';
+    return 'var(--quiet)';
   }
 
   function drawMap(k) {
@@ -124,9 +125,9 @@
       const w = 0.35 + (l.cap / 600) * 0.9;
       const selected = world.sel?.kind === 'link' && world.sel.id === l.id;
       let color = loadColor(st.load), dash = '';
-      if (st.failed) { color = '#ff5b3a'; dash = '1.2 1'; }
-      else if (!up) { color = '#55555f'; dash = '1.2 1'; }
-      p.base.setAttribute('stroke', selected ? '#8ea2ff' : color);
+      if (st.failed) { color = 'var(--red)'; dash = '1.2 1'; }
+      else if (!up) { color = 'var(--quiet)'; dash = '1.2 1'; }
+      p.base.style.stroke = selected ? 'var(--ink)' : color;
       p.base.setAttribute('stroke-width', selected ? w + 0.6 : w * Math.max(0.35, st.bw));
       if (dash) p.base.setAttribute('stroke-dasharray', dash); else p.base.removeAttribute('stroke-dasharray');
       const moving = up && st.load > 0.03;
@@ -137,15 +138,14 @@
       const p = m.nodes[n.id];
       const down = s.downNodes.has(n.id);
       const selected = world.sel?.kind === 'node' && world.sel.id === n.id;
-      let stroke = '#f6f3ea', fill = '#17171c';
-      if (n.kind === 'router') { stroke = '#8ea2ff'; fill = '#1e1e25'; }
-      if (n.kind === 'service') { stroke = CLS_COLOR[s.cls[n.id]]; fill = '#1e1e25'; }
-      if (down) { stroke = '#ff5b3a'; fill = '#3a1a14'; }
-      if (selected) stroke = '#8ea2ff';
-      p.shape.setAttribute('stroke', stroke);
-      p.shape.setAttribute('fill', fill);
-      p.shape.setAttribute('stroke-width', selected ? 1.1 : 0.6);
-      p.label.style.fill = down ? '#ff5b3a' : (n.kind === 'service' ? '#f6f3ea' : '');
+      let stroke = 'var(--ink)', fill = 'var(--bg)';
+      if (n.kind === 'router') fill = 'var(--ink)';
+      if (n.kind === 'service') [fill, stroke] = CLS_FILL[s.cls[n.id]];
+      if (down) { stroke = 'var(--red)'; fill = 'var(--red)'; }
+      p.shape.style.stroke = stroke;
+      p.shape.style.fill = fill;
+      p.shape.setAttribute('stroke-width', selected ? 1.4 : 0.6);
+      p.label.style.fill = down ? 'var(--red)' : (n.kind === 'service' || selected ? 'var(--ink)' : '');
     }
     const ph = m.phone, online = link.code && link.phone && link.phone.ageMs < 10000;
     ph.g.style.display = online ? '' : 'none';
@@ -163,11 +163,11 @@
     const h = world.sims[k].history.at(-1);
     if (!h) return;
     const figs = [
-      [pct(h.by.critical.ok), 'Critical working', h.by.critical.ok >= 0.999 ? '#c8ff2e' : '#ff5b3a'],
-      [pct(h.by.essential.ok), 'Payments working', h.by.essential.ok >= 0.999 ? '#f6f3ea' : '#ffb020'],
-      [pct(h.by.best.ok), 'Video working', '#f6f3ea'],
-      [h.by.critical.lat == null ? '–' : Math.round(h.by.critical.lat) + ' ms', 'Critical delay', '#f6f3ea'],
-      [String(h.cascades), 'Chain failures', h.cascades ? '#ff5b3a' : '#f6f3ea'],
+      [pct(h.by.critical.ok), 'Critical working', h.by.critical.ok >= 0.999 ? 'var(--ink)' : 'var(--red)'],
+      [pct(h.by.essential.ok), 'Payments working', h.by.essential.ok >= 0.999 ? 'var(--ink)' : 'var(--red)'],
+      [pct(h.by.best.ok), 'Video working', 'var(--ink)'],
+      [h.by.critical.lat == null ? '–' : Math.round(h.by.critical.lat) + ' ms', 'Critical delay', 'var(--ink)'],
+      [String(h.cascades), 'Chain failures', h.cascades ? 'var(--red)' : 'var(--ink)'],
     ];
     $('figs-' + k).innerHTML = figs.map(([v, l, c]) => `<div class="fig"><div class="num" style="color:${c}">${esc(v)}</div><span>${esc(l)}</span></div>`).join('');
   }
@@ -183,20 +183,21 @@
     const span = Math.max(40, n - from);
     const x = i => pad + ((i - from) / span) * (W - pad - 8);
     const y = v => 8 + (1 - v) * (H - 8 - 22);
-    const line = (h, color) => {
+    const line = (h, color, w) => {
       const pts = [];
       for (let i = from; i < h.length; i++) pts.push(x(i).toFixed(1) + ',' + y(h[i].by.critical.ok).toFixed(1));
-      return `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${pts.join(' ')}"/>`;
+      return `<polyline fill="none" style="stroke:${color}" stroke-width="${w}" stroke-linejoin="round" points="${pts.join(' ')}"/>`;
     };
     const marks = world.scnEvents.concat(world.userEvents)
       .filter(e => e.tick - 1 >= from && e.tick <= world.tick)
-      .map(e => `<line x1="${x(e.tick - 1)}" x2="${x(e.tick - 1)}" y1="6" y2="${H - 22}" stroke="#33333c" stroke-width="1.5"/>`).join('');
+      .map(e => `<line x1="${x(e.tick - 1)}" x2="${x(e.tick - 1)}" y1="6" y2="${H - 22}" style="stroke:var(--red)" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 3"/>`).join('');
     svg.innerHTML =
-      `<text x="0" y="${y(1) + 4}" fill="#c9c7d2" font-size="12">100%</text>` +
-      `<text x="0" y="${y(0.5) + 4}" fill="#c9c7d2" font-size="12">50%</text>` +
-      `<line x1="${pad}" x2="${W - 8}" y1="${y(0.5)}" y2="${y(0.5)}" stroke="#26262e"/>` +
-      marks + line(hb, '#ff5b3a') + line(hs, '#c8ff2e') +
-      `<text x="${W - 8}" y="${H - 4}" fill="#c9c7d2" font-size="12" text-anchor="end">${(world.tick * S.TICK_S).toFixed(0)} s</text>`;
+      `<text x="0" y="${y(1) + 4}" style="fill:var(--soft)" font-size="12">100%</text>` +
+      `<text x="0" y="${y(0.5) + 4}" style="fill:var(--soft)" font-size="12">50%</text>` +
+      `<line x1="${pad}" x2="${W - 8}" y1="${y(1)}" y2="${y(1)}" style="stroke:var(--rule)"/>` +
+      `<line x1="${pad}" x2="${W - 8}" y1="${y(0.5)}" y2="${y(0.5)}" style="stroke:var(--rule)"/>` +
+      marks + line(hb, 'var(--quiet)', 2.5) + line(hs, 'var(--ink)', 3) +
+      `<text x="${W - 8}" y="${H - 4}" style="fill:var(--soft)" font-size="12" text-anchor="end">${(world.tick * S.TICK_S).toFixed(0)} s</text>`;
   }
   const chartObserver = new ResizeObserver(() => world.sims && drawChart());
   chartObserver.observe($('chart'));
@@ -362,8 +363,8 @@
         const max = Math.max(b, s, 1e-9);
         const better = higher ? s >= b : s <= b;
         return `<div class="row"><span>${label}${better ? '' : ' (Baseline ahead)'}</span><div class="pair">
-          <div><b style="width:${(b / max) * 80}%;background:#ff5b3a"></b>${esc(fmt(b))} Baseline</div>
-          <div><b style="width:${(s / max) * 80}%;background:#c8ff2e"></b>${esc(fmt(s))} Smart</div></div></div>`;
+          <div><b style="width:${(b / max) * 80}%;background:var(--quiet)"></b>${esc(fmt(b))} Baseline</div>
+          <div><b style="width:${(s / max) * 80}%;background:var(--ink)"></b>${esc(fmt(s))} Smart</div></div></div>`;
       }).join('');
     };
     chunk();
@@ -445,7 +446,7 @@
     $('linkArea').value = link.area;
     if (!window.RELAY) {
       $('linkBtn').hidden = true;
-      $('linkNote').innerHTML = 'The phone link works on the hosted copy at <a href="https://aiosnis-simulator.onrender.com" style="color:var(--lime)">aiosnis-simulator.onrender.com</a>, because pages inside Claude can\'t reach outside servers. Everything else works here.';
+      $('linkNote').innerHTML = 'The phone link works on the hosted copy at <a href="https://aiosnis-simulator.onrender.com">aiosnis-simulator.onrender.com</a>, because pages inside Claude can\'t reach outside servers. Everything else works here.';
       return;
     }
     $('linkBtn').addEventListener('click', async () => {
