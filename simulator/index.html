@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outage simulator</title>
+<meta name="claude:search" content="A live network outage simulator for a city: two maps side by side show plain shortest-path routing and priority-aware Smart routing on the same network. You cut links, take routers offline, surge traffic and change service priorities, then watch traffic reroute, chain-reaction failures spread and scores change. It also runs 100 seeded scenarios and explains each rerouting decision. Dark control-room style with lime, coral and blue accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f0f12;--card:#17171c;--card2:#1e1e25;--rule:#33333c;--ink:#f6f3ea;--soft:#c9c7d2;--lime:#c8ff2e;--coral:#ff5b3a;--blue:#8ea2ff;--lilac:#b8a4ff;--amber:#ffb020;--grey:#6b6b78}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.02}
+h2{font-size:28px;line-height:1.05}
+h3{font-size:22px;line-height:1.1}
+p{margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(16px,3vw)}
+header{padding:28px 0 18px}
+.sub{color:var(--soft);margin-top:8px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+button.go{background:var(--lime);border-color:var(--lime);color:#0f0f12}
+button.warn{border-color:var(--coral);color:var(--coral)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select,input[type=number]{min-height:44px;border-radius:12px;border:1.5px solid var(--rule);background:var(--card);padding:0 12px}
+input[type=number]{width:96px}
+input[type=range]{accent-color:var(--lime);width:100%;min-height:32px}
+label{color:var(--soft);font-size:14px}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:18px}
+.card.lime{border-color:var(--lime)}.card.coral{border-color:var(--coral)}.card.blue{border-color:var(--blue)}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.maps{grid-template-columns:minmax(0,1fr)}}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tag{font-size:14px;color:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.fig .num{font-size:clamp(24px,3vw,34px);line-height:1}
+.fig span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+@media(max-width:520px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+svg.map{width:100%;height:auto;display:block;touch-action:manipulation}
+svg.map text{font:600 2.3px Inter,sans-serif;fill:var(--soft);pointer-events:none}
+svg.map .hit{stroke:transparent;stroke-width:3.2;cursor:pointer}
+svg.map .node{cursor:pointer}
+svg.map .flow{stroke:#fff;stroke-opacity:.55;stroke-dasharray:.6 2.4;animation:run 1.2s linear infinite;pointer-events:none}
+@keyframes run{to{stroke-dashoffset:-6}}
+@media(prefers-reduced-motion:reduce){svg.map .flow{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.timeline{margin-top:16px}
+.trow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.trow input{flex:1 1 200px}
+#chart{width:100%;height:150px;display:block;margin-top:10px}
+.log{list-style:none;margin:10px 0 0;padding:0;max-height:340px;overflow:auto}
+.log li{padding:9px 0;border-top:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.log time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+.log .critical{color:var(--lime)}.log .essential{color:var(--blue)}.log .best{color:var(--lilac)}.log .fail{color:var(--coral)}.log .info{color:var(--soft)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.svc select{min-width:140px}
+.sel{min-height:120px}
+.sel .lbars{margin:12px 0}
+.lb{display:grid;grid-template-columns:72px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.lb .t{height:10px;background:var(--card2);border-radius:5px;overflow:hidden}
+.lb .t b{display:block;height:100%;border-radius:5px}
+.batch .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.batch .pair{display:grid;gap:4px}
+.batch .pair div{display:flex;align-items:center;gap:8px;font-size:14px}
+.batch .pair b{height:12px;border-radius:6px;display:block}
+@media(max-width:520px){.batch .row{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+section{margin-top:16px}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>When a link breaks, who stays online?</h1>
+    <p class="sub">Autonomous Internet Outage Survival and Network Intelligence Simulator. The same city network runs twice: plain shortest-path routing on the left, Smart priority routing on the right. Break something and compare.</p>
+    <div class="bar">
+      <button id="play" class="go">Pause</button>
+      <button id="stepBtn">Step</button>
+      <select id="speed" aria-label="Speed"><option value="500">1× speed</option><option value="250">2× speed</option><option value="125">4× speed</option></select>
+      <select id="scenario" aria-label="Scenario"></select>
+      <label for="seed">Seed</label><input id="seed" type="number" value="7" min="1" max="99999">
+      <button id="runScn">Run scenario</button>
+      <button id="reset" class="warn">Reset</button>
+    </div>
+  </header>
+
+  <div class="maps">
+    <div class="card coral" id="pane-baseline">
+      <div class="mhead"><h2>Baseline</h2><span class="tag">Shortest path · equal sharing · notices cuts after 3 s</span></div>
+      <div class="figs" id="figs-baseline"></div>
+      <svg class="map" id="map-baseline" viewBox="-4 -2 108 102" role="img" aria-label="Baseline network map"></svg>
+    </div>
+    <div class="card lime" id="pane-smart">
+      <div class="mhead"><h2>Smart</h2><span class="tag">Critical first · room-aware · multi-path · notices cuts in 1 s</span></div>
+      <div class="figs" id="figs-smart"></div>
+      <svg class="map" id="map-smart" viewBox="-4 -2 108 102" role="img" aria-label="Smart network map"></svg>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--grey)"></i>Link under 60% full</span>
+    <span><i style="background:var(--amber)"></i>60–90%</span>
+    <span><i style="background:var(--coral)"></i>Over 90%</span>
+    <span><i style="background:repeating-linear-gradient(90deg,var(--grey) 0 4px,transparent 4px 7px)"></i>Cut</span>
+    <span><i style="background:repeating-linear-gradient(90deg,var(--coral) 0 4px,transparent 4px 7px)"></i>Failed from overload</span>
+    <span>Tap any link or node to break it.</span>
+  </div>
+
+  <div class="card timeline">
+    <div class="trow">
+      <h3>Critical traffic working</h3>
+      <span class="tag" id="clock">0.0 s</span>
+    </div>
+    <svg id="chart" aria-label="Critical traffic working over time, Baseline and Smart"></svg>
+    <div class="trow">
+      <label for="scrub">Replay</label>
+      <input id="scrub" type="range" min="0" max="0" value="0">
+      <span class="legend" style="margin:0"><span><i style="background:var(--coral)"></i>Baseline</span><span><i style="background:var(--lime)"></i>Smart</span></span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <section class="card blue sel" id="selPanel" style="margin:0">
+      <h3 id="selTitle">Pick a link or node</h3>
+      <p class="note" id="selBody">Tap a line on either map to cut it or lower its bandwidth. Tap a circle or square to take that area, router or service offline.</p>
+      <div id="selCtl"></div>
+    </section>
+    <section class="card" style="margin:0">
+      <h3>Demand and priorities</h3>
+      <div class="lb" style="grid-template-columns:110px minmax(0,1fr) 54px"><label for="surgeEss">Payments demand</label><input id="surgeEss" type="range" min="0.5" max="3" step="0.1" value="1"><span id="surgeEssV">1.0×</span></div>
+      <div class="lb" style="grid-template-columns:110px minmax(0,1fr) 54px"><label for="surgeBest">Video demand</label><input id="surgeBest" type="range" min="0.5" max="3" step="0.1" value="1"><span id="surgeBestV">1.0×</span></div>
+      <div id="svcList"></div>
+      <p class="note">Critical: under 80 ms, full demand. Essential: under 150 ms, 90% of demand. Best effort: half its demand is enough.</p>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card lime" style="margin:0">
+      <h3>Why Smart did what it did</h3>
+      <ul class="log" id="whyLog"></ul>
+    </section>
+    <section class="card coral" style="margin:0">
+      <h3>What happened</h3>
+      <ul class="log" id="eventLog"></ul>
+    </section>
+  </div>
+
+  <section class="card batch">
+    <div class="trow" style="justify-content:space-between">
+      <h3>100 seeded outage runs</h3>
+      <button id="batchBtn" class="go">Run 100 scenarios</button>
+    </div>
+    <p class="note" id="batchNote">Each run plays 60 s of random cuts, router outages, bandwidth drops and surges from its seed, the same for both strategies. Averages appear here.</p>
+    <div id="batchOut"></div>
+  </section>
+
+  <footer>Demands and capacities are a made-up sample city. Each tick is half a second. A link that runs above 100% for 1.5 s fails, and a crew repairs it 20 s later.</footer>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
