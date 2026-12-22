@@ -1,5 +1,7 @@
 package com.aiosnis.app
 
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
@@ -11,6 +13,7 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
+import android.view.animation.OvershootInterpolator
 import android.widget.TextView
 
 /** The small note that slides up at the bottom of whatever app is open. */
@@ -19,6 +22,7 @@ class BottomNote(private val ctx: Context) {
     private val wm = ctx.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private val main = Handler(Looper.getMainLooper())
     private var view: View? = null
+    private var pulse: ObjectAnimator? = null
     private val autoHide = Runnable { hide() }
 
     fun show(verdict: Verdict) {
@@ -49,14 +53,32 @@ class BottomNote(private val ctx: Context) {
         }
         view = root
 
+        // Springs up with a small tilt, then settles.
         root.alpha = 0f
-        root.translationY = 48 * density
-        root.animate().alpha(1f).translationY(0f).setDuration(240).start()
+        root.translationY = 90 * density
+        root.rotation = -3f
+        root.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .rotation(0f)
+            .setDuration(480)
+            .setInterpolator(OvershootInterpolator(1.6f))
+            .start()
+
+        // The status dot blinks like a warning light.
+        pulse = ObjectAnimator.ofFloat(root.findViewById(R.id.noteDot), View.ALPHA, 1f, 0.25f).apply {
+            duration = 650
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            start()
+        }
         main.postDelayed(autoHide, SHOW_MS)
     }
 
     fun hide() {
         main.removeCallbacks(autoHide)
+        pulse?.cancel()
+        pulse = null
         view?.let { v -> runCatching { wm.removeView(v) } }
         view = null
     }

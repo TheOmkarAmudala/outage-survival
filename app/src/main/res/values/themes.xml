@@ -1,54 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Aiosnis" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/paper</item>
-        <item name="android:statusBarColor">@color/paper</item>
-        <item name="android:navigationBarColor">@color/paper</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:colorAccent">@color/accent</item>
-        <item name="android:textColorPrimary">@color/ink</item>
-        <item name="android:textColorHighlight">#33B4441F</item>
+    <style name="Theme.Aiosnis" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:colorAccent">@color/lime</item>
+        <item name="android:colorControlActivated">@color/lime</item>
+        <item name="android:textColorPrimary">@color/paper</item>
+        <item name="android:textColorHighlight">#66C8FF2E</item>
     </style>
 
+    <!-- Type -->
     <style name="Kicker">
         <item name="android:fontFamily">monospace</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/accent</item>
-        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textAllCaps">true</item>
     </style>
 
     <style name="Headline">
-        <item name="android:fontFamily">serif</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">60sp</item>
+        <item name="android:textColor">@color/paper</item>
+        <item name="android:lineSpacingMultiplier">0.88</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="Big">
+        <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">34sp</item>
-        <item name="android:textColor">@color/ink</item>
-        <item name="android:lineSpacingMultiplier">1.02</item>
-        <item name="android:layout_marginTop">14dp</item>
-    </style>
-
-    <style name="Subline">
-        <item name="android:fontFamily">serif</item>
-        <item name="android:textStyle">italic</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/muted</item>
-        <item name="android:layout_marginTop">12dp</item>
-    </style>
-
-    <style name="Section">
-        <item name="android:fontFamily">serif</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">21sp</item>
-        <item name="android:textColor">@color/ink</item>
-        <item name="android:layout_marginTop">30dp</item>
+        <item name="android:lineSpacingMultiplier">0.9</item>
+        <item name="android:textAllCaps">true</item>
     </style>
 
     <style name="Body">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/ink</item>
         <item name="android:lineSpacingExtra">5sp</item>
-        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:layout_marginTop">10dp</item>
     </style>
 
     <style name="Small">
@@ -59,9 +52,22 @@
     </style>
 
     <style name="RowTitle">
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">@color/paper</item>
+    </style>
+
+    <!-- Blocks. Extra padding on the end and bottom leaves room for the hard shadow. -->
+    <style name="Block">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingEnd">25dp</item>
+        <item name="android:paddingBottom">25dp</item>
     </style>
 
     <style name="Rule">
@@ -70,10 +76,14 @@
         <item name="android:background">@color/rule</item>
     </style>
 
+    <!-- Buttons -->
     <style name="Btn">
         <item name="android:gravity">center</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
         <item name="android:paddingTop">14dp</item>
@@ -82,21 +92,27 @@
         <item name="android:paddingEnd">18dp</item>
     </style>
 
-    <style name="Btn.Ink">
-        <item name="android:background">@drawable/btn_ink</item>
-        <item name="android:textColor">@color/paper</item>
+    <style name="Btn.Lime">
+        <item name="android:background">@drawable/btn_lime</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">23dp</item>
+        <item name="android:paddingEnd">23dp</item>
     </style>
 
     <style name="Btn.Outline">
         <item name="android:background">@drawable/btn_outline</item>
-        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColor">@color/paper</item>
     </style>
 
-    <style name="Btn.Small" parent="Btn.Outline">
+    <style name="Btn.Small">
+        <item name="android:background">@drawable/pill_lime</item>
+        <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">14sp</item>
         <item name="android:paddingTop">8dp</item>
         <item name="android:paddingBottom">8dp</item>
-        <item name="android:paddingStart">14dp</item>
-        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
     </style>
 </resources>

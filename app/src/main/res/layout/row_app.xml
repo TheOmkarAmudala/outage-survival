@@ -3,15 +3,15 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
-    android:minHeight="60dp"
+    android:minHeight="64dp"
     android:orientation="horizontal"
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
 
     <ImageView
         android:id="@+id/rowIcon"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
         android:importantForAccessibility="no" />
 
     <TextView
@@ -28,7 +28,7 @@
         android:id="@+id/rowCheck"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:buttonTint="@color/ink"
+        android:buttonTint="@color/lime"
         android:clickable="false"
         android:focusable="false" />
 </LinearLayout>

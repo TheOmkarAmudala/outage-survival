@@ -3,12 +3,18 @@
     <string name="app_name">Outage Survival</string>
 
     <!-- Main screen -->
-    <string name="kicker">AIOSNIS · FIELD NOTE NO. 1</string>
-    <string name="headline">When the internet breaks, know whose fault it is.</string>
+    <string name="kicker">AIOSNIS · v0.2</string>
+    <string name="headline_a">Is it me,\n</string>
+    <string name="headline_b">or is it </string>
+    <string name="headline_c">them?</string>
+    <string name="ticker">UPI DOWN ✱ FLIGHTS HELD ✱ IS IT YOUR PHONE? ✱ PROBABLY NOT ✱ CHECK BEFORE YOU RESTART ✱ UPI DOWN ✱ FLIGHTS HELD ✱ IS IT YOUR PHONE? ✱ PROBABLY NOT ✱</string>
+    <string name="stat_big">1–2 hrs</string>
+    <string name="stat_body">That\'s how long many of us spent restarting phones and blaming our own Wi-Fi this week, while UPI and flights were down for everyone.</string>
+    <string name="sticker">AIOSNIS</string>
     <string name="full_name">Autonomous Internet Outage Survival and Network Intelligence Simulator</string>
 
     <string name="why_title">Why this exists</string>
-    <string name="why_body">This week UPI payments stopped working across the country, and flights were held on the ground. Most of us spent the first hour or two restarting our phones, switching Wi-Fi off and on, and blaming our own network. Only later did we find out it was down for everyone.</string>
+    <string name="why_body">When a big service breaks, nobody tells you. You see a spinning wheel and assume it\'s your phone. This app tells you in two seconds whether it\'s you or them.</string>
     <string name="why_quote">The phone was fine. We just didn\'t know.</string>
 
     <string name="what_title">What it does</string>
@@ -22,7 +28,7 @@
     <string name="how_3_title">A better option</string>
     <string name="how_3_body">It checks similar apps at the same moment and suggests the one answering fastest, starting with apps you already have.</string>
 
-    <string name="never_title">What it never touches</string>
+    <string name="never_title">Never touches</string>
     <string name="never_body">It doesn\'t read your screen, messages, payments or passwords. It only knows which app is open, and it only talks to the public websites of those apps.</string>
 
     <string name="perms_title">Set it up</string>

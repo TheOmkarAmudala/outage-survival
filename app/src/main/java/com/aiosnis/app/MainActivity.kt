@@ -1,16 +1,27 @@
 package com.aiosnis.app
 
 import android.Manifest
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.text.style.StyleSpan
+import android.text.style.TypefaceSpan
 import android.view.View
+import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -20,6 +31,7 @@ class MainActivity : Activity() {
 
     private val main = Handler(Looper.getMainLooper())
     private var demoNote: BottomNote? = null
+    private var wiggle: ObjectAnimator? = null
 
     private lateinit var appsState: TextView
     private lateinit var appsBtn: TextView
@@ -47,6 +59,11 @@ class MainActivity : Activity() {
         startBtn = findViewById(R.id.startBtn)
         statusLine = findViewById(R.id.statusLine)
 
+        findViewById<TextView>(R.id.headline).text = headline()
+        findViewById<View>(R.id.ticker).isSelected = true // starts the marquee
+        startWiggle(findViewById(R.id.sticker))
+        if (savedInstanceState == null) reveal(findViewById(R.id.content))
+
         findViewById<TextView>(R.id.watchList).text =
             getString(R.string.watch_list, Catalog.apps.joinToString(", ") { it.name })
 
@@ -67,8 +84,57 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        wiggle?.cancel()
         demoNote?.hide()
         super.onDestroy()
+    }
+
+    /** "Is it me," in big condensed type, "or is it" small and lime, "them?" in coral serif. */
+    private fun headline(): CharSequence {
+        val sb = SpannableStringBuilder()
+        fun add(text: String, vararg spans: Any) {
+            val start = sb.length
+            sb.append(text)
+            spans.forEach { sb.setSpan(it, start, sb.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE) }
+        }
+        add(getString(R.string.headline_a))
+        add(
+            getString(R.string.headline_b),
+            TypefaceSpan("monospace"), RelativeSizeSpan(0.4f), ForegroundColorSpan(getColor(R.color.lime)),
+        )
+        add(
+            getString(R.string.headline_c),
+            TypefaceSpan("serif"), StyleSpan(Typeface.BOLD_ITALIC),
+            RelativeSizeSpan(1.1f), ForegroundColorSpan(getColor(R.color.coral)),
+        )
+        return sb
+    }
+
+    /** The sticker rocks gently, like it's not stuck down properly. */
+    private fun startWiggle(sticker: View) {
+        wiggle = ObjectAnimator.ofFloat(sticker, View.ROTATION, -10f, -4f).apply {
+            duration = 1600
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            start()
+        }
+    }
+
+    /** Blocks slide up one after another when the screen opens. */
+    private fun reveal(group: ViewGroup) {
+        val lift = 36 * resources.displayMetrics.density
+        for (i in 0 until group.childCount) {
+            val child = group.getChildAt(i)
+            child.alpha = 0f
+            child.translationY = lift
+            child.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(60L * i)
+                .setDuration(420)
+                .setInterpolator(DecelerateInterpolator(2f))
+                .start()
+        }
     }
 
     private fun refresh() {

@@ -45,8 +45,12 @@ class PickerActivity : Activity() {
                 val v = convertView ?: layoutInflater.inflate(R.layout.row_app, parent, false)
                 val row = shown[position]
                 v.findViewById<ImageView>(R.id.rowIcon).setImageDrawable(row.icon)
-                v.findViewById<TextView>(R.id.rowLabel).text = row.label
-                v.findViewById<CheckBox>(R.id.rowCheck).isChecked = row.pkg in chosen
+                val picked = row.pkg in chosen
+                v.findViewById<TextView>(R.id.rowLabel).apply {
+                    text = row.label
+                    setTextColor(getColor(if (picked) R.color.lime else R.color.paper))
+                }
+                v.findViewById<CheckBox>(R.id.rowCheck).isChecked = picked
                 return v
             }
         }
