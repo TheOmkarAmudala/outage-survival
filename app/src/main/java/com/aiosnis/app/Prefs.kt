@@ -8,6 +8,8 @@ object Prefs {
     private const val FILE = "aiosnis"
     private const val KEY_CHOSEN = "chosen"
     private const val KEY_SIMULATOR = "simulator"
+    private const val KEY_IMPORTANT = "important"
+    private const val KEY_FOCUS = "focus"
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -23,6 +25,19 @@ object Prefs {
 
     fun setSimulator(ctx: Context, on: Boolean) {
         sp(ctx).edit().putBoolean(KEY_SIMULATOR, on).apply()
+    }
+
+    /** Focus mode: apps that get the whole internet while they're open. */
+    fun important(ctx: Context): Set<String> = sp(ctx).getStringSet(KEY_IMPORTANT, emptySet()) ?: emptySet()
+
+    fun setImportant(ctx: Context, pkgs: Set<String>) {
+        sp(ctx).edit().putStringSet(KEY_IMPORTANT, HashSet(pkgs)).apply()
+    }
+
+    fun focus(ctx: Context): Boolean = sp(ctx).getBoolean(KEY_FOCUS, false)
+
+    fun setFocus(ctx: Context, on: Boolean) {
+        sp(ctx).edit().putBoolean(KEY_FOCUS, on).apply()
     }
 }
 

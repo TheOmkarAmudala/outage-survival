@@ -3,7 +3,7 @@
     <string name="app_name">Outage Survival</string>
 
     <!-- Main screen -->
-    <string name="kicker">AIOSNIS · v0.3</string>
+    <string name="kicker">AIOSNIS · v0.4</string>
     <string name="headline_a">Is it me,\n</string>
     <string name="headline_b">or is it </string>
     <string name="headline_c">them?</string>
@@ -89,4 +89,37 @@
     <string name="picker_loading">Reading the apps on this phone…</string>
     <string name="picker_done">Done</string>
     <string name="picker_done_n">Done · %1$d chosen</string>
+
+    <!-- Focus mode -->
+    <string name="vpn_session">Focus mode</string>
+    <string name="focus_card_kicker">Focus mode  →</string>
+    <string name="focus_card_title">Give one app all the internet</string>
+    <string name="focus_card_off">Off. Tap to set it up.</string>
+    <string name="focus_card_on">On. Waiting for an important app to open.</string>
+    <string name="focus_card_active">Active now: other apps are paused.</string>
+    <string name="focus_kicker">FOCUS MODE</string>
+    <string name="focus_title">One app gets all the internet.</string>
+    <string name="focus_body">Mark the apps that matter, like PhonePe or IndiGo. When you open one, every other app\'s internet pauses, so nothing in the background competes with it. Leave the app and everything comes back.</string>
+    <string name="focus_switch">Focus mode</string>
+    <string name="focus_on">On</string>
+    <string name="focus_off">Off</string>
+    <string name="focus_live_off">Focus mode is off</string>
+    <string name="focus_paused_off">Turn it on, then open one of your important apps.</string>
+    <string name="focus_live_waiting">Waiting for an important app</string>
+    <string name="focus_paused_waiting">Every app has internet right now. Open an important app and the rest pause.</string>
+    <string name="focus_live_active">%1$s has all the internet</string>
+    <string name="focus_paused_list">%1$d apps paused: %2$s</string>
+    <string name="focus_and_more"> and %1$d more</string>
+    <string name="important_row">Important apps</string>
+    <string name="usage_title">Today\'s data</string>
+    <string name="usage_total">Mobile data %1$s · Wi-Fi %2$s today</string>
+    <string name="usage_none">Turn on Usage access to see which apps used the most data today.</string>
+    <string name="focus_off_title">How to turn it off</string>
+    <string name="focus_off_body">Switch it off here, or open Settings → VPN and turn it off. Every app gets its internet back at once. Messages from paused apps arrive as soon as you leave the important app.</string>
+    <string name="focus_needs_vpn">Focus mode needs the VPN permission to pause other apps.</string>
+    <string name="focus_needs_important">Choose at least one important app first.</string>
+    <string name="focus_needs_usage">Allow Usage access so Focus mode knows which app is open.</string>
+    <string name="picker_kicker_focus">FOCUS MODE</string>
+    <string name="picker_title_focus">Which apps are important?</string>
+    <string name="picker_body_focus">When you open one of these, every other app\'s internet pauses until you leave it.</string>
 </resources>

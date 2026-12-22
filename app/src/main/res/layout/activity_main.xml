@@ -95,6 +95,38 @@
                 android:layout_marginTop="10dp"
                 android:gravity="center" />
 
+            <!-- Focus mode entry -->
+            <LinearLayout
+                android:id="@+id/focusCard"
+                style="@style/Block"
+                android:background="@drawable/block_lime"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <TextView
+                    style="@style/Kicker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/focus_card_kicker"
+                    android:textColor="@color/lime" />
+
+                <TextView
+                    style="@style/RowTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/focus_card_title"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/focusCardState"
+                    style="@style/Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
             <!-- The stat -->
             <LinearLayout
                 style="@style/Block"

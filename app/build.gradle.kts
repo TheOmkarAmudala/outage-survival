@@ -11,8 +11,8 @@ android {
         applicationId = "com.aiosnis.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 4
+        versionName = "0.4"
     }
 
     // Test key only (the standard Android debug password). Keeping it in the repo means

@@ -15,7 +15,7 @@ import android.widget.ImageView
 import android.widget.ListView
 import android.widget.TextView
 
-/** The second screen: tick the apps on this phone that should get the note. */
+/** Tick apps on this phone: the ones that get the note, or the important ones for Focus mode. */
 class PickerActivity : Activity() {
 
     private class Row(val pkg: String, val label: String, val icon: Drawable)
@@ -25,13 +25,22 @@ class PickerActivity : Activity() {
     private val chosen = HashSet<String>()
 
     private lateinit var doneBtn: TextView
+    private val importantMode by lazy { intent.getStringExtra(EXTRA_MODE) == MODE_IMPORTANT }
+
+    private fun load(): Set<String> = if (importantMode) Prefs.important(this) else Prefs.chosen(this)
+    private fun save(pkgs: Set<String>) = if (importantMode) Prefs.setImportant(this, pkgs) else Prefs.setChosen(this, pkgs)
     private lateinit var adapter: BaseAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_picker)
 
-        chosen += Prefs.chosen(this)
+        chosen += load()
+        if (importantMode) {
+            findViewById<TextView>(R.id.pickerKicker).text = getString(R.string.picker_kicker_focus)
+            findViewById<TextView>(R.id.pickerTitle).text = getString(R.string.picker_title_focus)
+            findViewById<TextView>(R.id.pickerBody).text = getString(R.string.picker_body_focus)
+        }
         doneBtn = findViewById(R.id.doneBtn)
         val list = findViewById<ListView>(R.id.appList)
         val loading = findViewById<View>(R.id.loading)
@@ -59,7 +68,7 @@ class PickerActivity : Activity() {
         list.setOnItemClickListener { _, _, position, _ ->
             val pkg = shown[position].pkg
             if (!chosen.remove(pkg)) chosen.add(pkg)
-            Prefs.setChosen(this, chosen)
+            save(chosen)
             adapter.notifyDataSetChanged()
             updateDone()
         }
@@ -112,5 +121,10 @@ class PickerActivity : Activity() {
         } else {
             getString(R.string.picker_done_n, chosen.size)
         }
+    }
+
+    companion object {
+        const val EXTRA_MODE = "mode"
+        const val MODE_IMPORTANT = "important"
     }
 }

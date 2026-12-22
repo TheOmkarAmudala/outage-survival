@@ -13,6 +13,7 @@
         android:paddingEnd="20dp">
 
         <TextView
+            android:id="@+id/pickerKicker"
             style="@style/Kicker"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -20,6 +21,7 @@
             android:textColor="@color/coral" />
 
         <TextView
+            android:id="@+id/pickerTitle"
             style="@style/Headline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -28,6 +30,7 @@
             android:textSize="40sp" />
 
         <TextView
+            android:id="@+id/pickerBody"
             style="@style/Small"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

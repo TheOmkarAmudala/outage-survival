@@ -23,9 +23,30 @@ over the previous one. Don't use that key for a Play Store release.
 **Show me a sample note** shows the note straight away, without starting anything.
 
 ## Screens
-- **Main screen** (`MainActivity`): why the app exists, what it does, then setup at the end.
+- **Main screen** (`MainActivity`): Start watching at the top, why the app exists, then setup.
+- **Focus mode** (`FocusActivity`): important apps, the on/off switch, live status and today's data.
 - **Choose apps** (`PickerActivity`): every app on the phone, with search and tick boxes.
 - **Bottom note** (`BottomNote`): drawn over other apps, closes by itself after 12 seconds.
+
+## Focus mode (v0.4)
+Open **Focus mode** from the main screen. Mark the apps that matter (for example PhonePe
+or IndiGo) and switch it on. Android asks once whether to allow the VPN.
+
+When you open an important app, every other app's internet pauses, so nothing in the
+background competes with it. Leave the app and everything comes back.
+
+How: `FocusVpnService` is a VPN that never leaves the phone. Paused apps are routed into
+it and their packets are dropped. The important apps, this app and Google's system
+services (Play services, Play Store, phone, system UI) are never routed in.
+`WatchService` notices which app is open and switches Focus on or off.
+
+The Focus screen also shows today's data use per app (needs Usage access).
+
+To turn it off: switch it off in the app, or Settings > VPN. Every app gets its
+internet back at once.
+
+Not included: exact per-app speed limits. That needs the app to forward every
+packet itself, which is a much bigger job.
 
 ## Two modes
 - **Simulator mode (on by default):** the note shows every time a chosen app opens.

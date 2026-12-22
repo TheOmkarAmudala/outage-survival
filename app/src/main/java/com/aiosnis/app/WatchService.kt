@@ -48,6 +48,7 @@ class WatchService : Service() {
         running = false
         main.removeCallbacks(tick)
         note.hide()
+        FocusVpnService.apply(this, null)
         worker.shutdownNow()
         super.onDestroy()
     }
@@ -61,6 +62,11 @@ class WatchService : Service() {
 
         // The person left the app the note was about, so take the note away.
         note.hide()
+
+        // Focus mode: an important app gets the internet alone; any other app gives it back.
+        if (Prefs.focus(this) && pkg != packageName) {
+            FocusVpnService.apply(this, if (pkg in Prefs.important(this)) pkg else null)
+        }
 
         if (pkg !in Prefs.chosen(this)) return
         val name = Apps.label(packageManager, pkg)

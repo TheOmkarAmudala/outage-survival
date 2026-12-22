@@ -73,6 +73,9 @@ class MainActivity : Activity() {
         }
         startBtn.setOnClickListener { toggleWatching() }
         findViewById<View>(R.id.demoBtn).setOnClickListener { showDemo() }
+        findViewById<View>(R.id.focusCard).setOnClickListener {
+            startActivity(Intent(this, FocusActivity::class.java))
+        }
     }
 
     override fun onResume() {
@@ -152,6 +155,14 @@ class MainActivity : Activity() {
         val ready = usage && overlay && chosen.isNotEmpty()
         startBtn.alpha = if (ready || WatchService.running) 1f else 0.6f
         startBtn.text = getString(if (WatchService.running) R.string.stop else R.string.start)
+
+        findViewById<TextView>(R.id.focusCardState).text = getString(
+            when {
+                FocusVpnService.activeApp != null -> R.string.focus_card_active
+                Prefs.focus(this) -> R.string.focus_card_on
+                else -> R.string.focus_card_off
+            }
+        )
 
         statusLine.text = getString(
             when {
