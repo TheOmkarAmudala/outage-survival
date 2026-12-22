@@ -133,7 +133,7 @@
     <string name="focus_speed_active">NOW ↓ %1$s · BEFORE FOCUS, BACKGROUND USED %2$s</string>
 
     <!-- Simulator link -->
-    <string name="link_default_server"></string>
+    <string name="link_default_server">https://aiosnis-simulator.onrender.com</string>
     <string name="link_card_kicker">Simulator link  →</string>
     <string name="link_card_title">Join the outage simulator</string>
     <string name="link_card_off">Not linked. Tap to enter a room code.</string>

@@ -445,7 +445,7 @@
     $('linkArea').value = link.area;
     if (!window.RELAY) {
       $('linkBtn').hidden = true;
-      $('linkNote').textContent = 'The phone link works on the hosted copy of this simulator, because pages inside Claude can\'t reach outside servers. Everything else works here.';
+      $('linkNote').innerHTML = 'The phone link works on the hosted copy at <a href="https://aiosnis-simulator.onrender.com" style="color:var(--lime)">aiosnis-simulator.onrender.com</a>, because pages inside Claude can\'t reach outside servers. Everything else works here.';
       return;
     }
     $('linkBtn').addEventListener('click', async () => {

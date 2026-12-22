@@ -51,7 +51,7 @@ packet itself, which is a much bigger job.
 ## Simulator link (v0.6)
 The web outage simulator lives in `simulator/` and the relay that links it to phones in
 `relay/`. On the simulator, create a room. In the app, open **Join the outage simulator**,
-type the simulator's address and the 4-digit room code. Then:
+type the 4-digit room code (the address is filled in: https://aiosnis-simulator.onrender.com). Then:
 - when a service in the phone's area breaks or comes back, the phone shows a note with the reason
 - the simulator can give the phone priority, which switches Focus mode on
 - the phone sends its live download and upload speed and its delay to the simulator
