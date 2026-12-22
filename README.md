@@ -1,0 +1,63 @@
+# Outage Survival
+Autonomous Internet Outage Survival and Network Intelligence Simulator (AIOSNIS)
+
+A small Android app. You pick apps from your phone. When you open one of them,
+a short note slides up at the bottom of the screen:
+
+> Low internet connection.
+> PhonePe may not work properly right now. Please use another option like Google Pay.
+
+## Get the APK
+Every push to `main` builds a fresh test APK on GitHub. Download it from the
+**Releases** page (the "Latest test build" release, file `outage-survival.apk`).
+It's signed with the test key in `app/debug.keystore`, so each new build installs
+over the previous one. Don't use that key for a Play Store release.
+
+## Open and run
+1. Open this folder in Android Studio (File > Open > `outage-survival`).
+2. Let Gradle sync, then press Run with your phone connected (USB debugging on).
+3. In the app: tap **Choose** and tick a few apps, allow **Usage access** and
+   **Display over other apps**, then tap **Start watching**.
+4. Open one of the apps you ticked. The note should appear within about 2 seconds.
+
+**Show me a sample note** shows the note straight away, without starting anything.
+
+## Screens
+- **Main screen** (`MainActivity`): why the app exists, what it does, then setup at the end.
+- **Choose apps** (`PickerActivity`): every app on the phone, with search and tick boxes.
+- **Bottom note** (`BottomNote`): drawn over other apps, closes by itself after 12 seconds.
+
+## Two modes
+- **Simulator mode (on by default):** the note shows every time a chosen app opens.
+  The suggested app is a similar one the person has installed (PhonePe -> Google Pay),
+  otherwise another app they chose, otherwise a name from `Catalog.kt`.
+- **Real check (simulator off):** first checks whether the phone can reach the internet,
+  then times the app's server in milliseconds. No answer, or more than 1.5 seconds,
+  counts as trouble. It then checks similar apps and suggests the fastest healthy one.
+  Server addresses are known only for the apps in `Catalog.kt`; for other apps it can
+  only tell whether your own connection is down.
+
+## Files
+| File | What it does |
+|---|---|
+| `MainActivity.kt` | Main screen and setup |
+| `PickerActivity.kt` | App picker |
+| `WatchService.kt` | Background service; checks the open app every 1.5 s |
+| `BottomNote.kt` | The note over other apps |
+| `Probe.kt` | Network timing and the decision (verdict) |
+| `Catalog.kt` | Known apps, their categories and public addresses |
+| `Prefs.kt` | Saved choices and the simulator note |
+
+## Limits to know
+- **Packet sniffing:** Android doesn't let one app read other apps' traffic. The only
+  way is to run the app as a local VPN (`VpnService`), which is a bigger step.
+  This version times requests to public addresses instead.
+- **"Down for many users":** knowing that PhonePe is failing for lots of people needs a
+  small server that collects reports from every phone. Not included yet.
+- **What the real check measures:** the timing hits each company's public website,
+  which can be up while its payment system is down.
+- **Protected screens:** some banking and payment apps hide overlays on their own screens.
+- **Play Store:** apps that use Usage access and overlays get a closer review.
+- **iOS:** none of this is possible on iOS.
+
+Not yet run on a real phone.

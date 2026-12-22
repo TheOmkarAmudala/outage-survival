@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher mark: three ink bars, the tallest one in brick red. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#1B1A17"
+        android:pathData="M34,60h9v14h-9z M49.5,48h9v26h-9z" />
+    <path
+        android:fillColor="#B4441F"
+        android:pathData="M65,34h9v40h-9z" />
+</vector>

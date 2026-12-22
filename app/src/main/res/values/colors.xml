@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Printed-paper palette: warm paper, near-black ink, one brick-red accent. -->
+    <color name="paper">#F3EFE6</color>
+    <color name="ink">#1B1A17</color>
+    <color name="muted">#6E695F</color>
+    <color name="rule">#D6CFC0</color>
+    <color name="accent">#B4441F</color>
+    <color name="amber">#C98A1B</color>
+    <color name="ok">#2F6B3A</color>
+    <color name="note_muted">#A9A295</color>
+</resources>

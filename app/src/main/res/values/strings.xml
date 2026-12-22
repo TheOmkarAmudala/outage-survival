@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Outage Survival</string>
+
+    <!-- Main screen -->
+    <string name="kicker">AIOSNIS · FIELD NOTE NO. 1</string>
+    <string name="headline">When the internet breaks, know whose fault it is.</string>
+    <string name="full_name">Autonomous Internet Outage Survival and Network Intelligence Simulator</string>
+
+    <string name="why_title">Why this exists</string>
+    <string name="why_body">This week UPI payments stopped working across the country, and flights were held on the ground. Most of us spent the first hour or two restarting our phones, switching Wi-Fi off and on, and blaming our own network. Only later did we find out it was down for everyone.</string>
+    <string name="why_quote">The phone was fine. We just didn\'t know.</string>
+
+    <string name="what_title">What it does</string>
+    <string name="what_body">You choose the apps that matter to you, like PhonePe or IndiGo. When you open one of them, a small note slides up at the bottom of the screen and points you to another option. In simulator mode the note always shows, so you can see how it feels. Turn simulator mode off and it only speaks up when your internet or the app\'s server is really slow.</string>
+
+    <string name="how_title">How it checks</string>
+    <string name="how_1_title">Your connection</string>
+    <string name="how_1_body">A quick request to a neutral server that is almost never down. If that fails, the problem is your network.</string>
+    <string name="how_2_title">The app\'s server</string>
+    <string name="how_2_body">It times how many milliseconds the app\'s server takes to answer. No answer, or more than 1.5 seconds, counts as trouble.</string>
+    <string name="how_3_title">A better option</string>
+    <string name="how_3_body">It checks similar apps at the same moment and suggests the one answering fastest, starting with apps you already have.</string>
+
+    <string name="never_title">What it never touches</string>
+    <string name="never_body">It doesn\'t read your screen, messages, payments or passwords. It only knows which app is open, and it only talks to the public websites of those apps.</string>
+
+    <string name="perms_title">Set it up</string>
+    <string name="perms_body">Pick your apps, then turn on two permissions. Android asks you to turn these on yourself, so each button opens the right page in Settings.</string>
+    <string name="perm_usage">Usage access</string>
+    <string name="perm_usage_why">So it knows when you open one of the apps you chose.</string>
+    <string name="perm_overlay">Display over other apps</string>
+    <string name="perm_overlay_why">So the note can appear on top of the app you\'re using.</string>
+    <string name="allow">Allow</string>
+    <string name="allowed">Allowed</string>
+    <string name="not_allowed">Not allowed yet</string>
+
+    <string name="start">Start watching</string>
+    <string name="stop">Stop watching</string>
+    <string name="demo">Show me a sample note</string>
+    <string name="status_needs_perms">Turn on both permissions to start.</string>
+    <string name="status_ready">Ready. Start it once and it keeps running in the background.</string>
+    <string name="status_running">Watching in the background. You can close this screen.</string>
+    <string name="demo_needs_overlay">Allow \"Display over other apps\" to see the sample note.</string>
+    <string name="watch_list">Real checks know the servers of %1$s. For other apps it checks only your own connection.</string>
+
+    <!-- Background notification -->
+    <string name="channel_name">Watching for outages</string>
+    <string name="watching_title">Watching for outages</string>
+    <string name="watching_text">You\'ll get a short note if an app you open is down.</string>
+
+    <!-- Bottom note -->
+    <string name="note_label_network">YOUR CONNECTION</string>
+    <string name="note_title_network">It\'s your network, not %1$s.</string>
+    <string name="note_body_network">Your phone can\'t reach the internet right now. Check mobile data or Wi-Fi, or turn airplane mode on and off.</string>
+    <string name="note_action_network">Open network settings</string>
+    <string name="note_title_down">%1$s isn\'t answering right now.</string>
+    <string name="note_title_slow">%1$s is very slow right now.</string>
+    <string name="note_body_with_alt">Your internet is fine. The trouble is on %1$s\'s side, so others are likely seeing it too. %2$s is working normally.</string>
+    <string name="note_body_no_alt">Your internet is fine. The trouble is on %1$s\'s side, so others are likely seeing it too. Waiting a few minutes usually helps.</string>
+    <string name="note_action_open">Open %1$s</string>
+    <string name="note_close">Close</string>
+    <string name="note_title_low">Low internet connection.</string>
+    <string name="note_body_low">%1$s may not work properly right now. Please use another option like %2$s.</string>
+
+    <!-- Setup section -->
+    <string name="apps_row">Apps to watch</string>
+    <string name="apps_none">None chosen yet</string>
+    <string name="apps_some">%1$d chosen: %2$s</string>
+    <string name="choose">Choose</string>
+    <string name="change">Change</string>
+    <string name="sim_row">Simulator mode</string>
+    <string name="sim_on">On: the note shows every time a chosen app opens.</string>
+    <string name="sim_off">Off: the note shows only when your internet or the app\'s server is really slow.</string>
+    <string name="status_needs_apps">Choose at least one app to watch.</string>
+
+    <!-- Picker screen -->
+    <string name="picker_kicker">CHOOSE APPS</string>
+    <string name="picker_title">Which apps should it watch?</string>
+    <string name="picker_body">When you open one of these, a short note appears at the bottom with another option to use.</string>
+    <string name="picker_search">Search apps</string>
+    <string name="picker_loading">Reading the apps on this phone…</string>
+    <string name="picker_done">Done</string>
+    <string name="picker_done_n">Done · %1$d chosen</string>
+</resources>
