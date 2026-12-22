@@ -6,14 +6,14 @@
 <title>Outage simulator</title>
 <meta name="claude:search" content="A live network outage simulator for a city: two maps side by side show plain shortest-path routing and priority-aware Smart routing on the same network. You cut links, take routers offline, surge traffic and change service priorities, then watch traffic reroute, chain-reaction failures spread and scores change. It also runs 100 seeded scenarios and explains each rerouting decision. Dark control-room style with lime, coral and blue accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..800,0..100,0..1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0f0f12;--card:#17171c;--card2:#1e1e25;--rule:#33333c;--ink:#f6f3ea;--soft:#c9c7d2;--lime:#c8ff2e;--coral:#ff5b3a;--blue:#8ea2ff;--lilac:#b8a4ff;--amber:#ffb020;--grey:#6b6b78}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:-.01em;margin:0}
+body{font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;font-weight:700;font-optical-sizing:auto;font-variation-settings:"SOFT" 60,"WONK" 1;letter-spacing:-.015em;margin:0}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.02}
 h2{font-size:28px;line-height:1.05}
 h3{font-size:22px;line-height:1.1}
@@ -42,7 +42,7 @@ label{color:var(--soft);font-size:14px}
 .fig span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
 @media(max-width:520px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 svg.map{width:100%;height:auto;display:block;touch-action:manipulation}
-svg.map text{font:600 2.3px Inter,sans-serif;fill:var(--soft);pointer-events:none}
+svg.map text{font:600 2.3px "IBM Plex Sans",sans-serif;fill:var(--soft);pointer-events:none}
 svg.map .hit{stroke:transparent;stroke-width:3.2;cursor:pointer}
 svg.map .node{cursor:pointer}
 svg.map .flow{stroke:#fff;stroke-opacity:.55;stroke-dasharray:.6 2.4;animation:run 1.2s linear infinite;pointer-events:none}
@@ -58,7 +58,7 @@ svg.map .flow{stroke:#fff;stroke-opacity:.55;stroke-dasharray:.6 2.4;animation:r
 #chart{width:100%;height:150px;display:block;margin-top:10px}
 .log{list-style:none;margin:10px 0 0;padding:0;max-height:340px;overflow:auto}
 .log li{padding:9px 0;border-top:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
-.log time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+.log time{color:var(--soft);font:500 13px/1.6 "IBM Plex Mono",monospace}
 .log .critical{color:var(--lime)}.log .essential{color:var(--blue)}.log .best{color:var(--lilac)}.log .fail{color:var(--coral)}.log .info{color:var(--soft)}
 .svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
 .svc select{min-width:140px}
@@ -75,7 +75,7 @@ svg.map .flow{stroke:#fff;stroke-opacity:.55;stroke-dasharray:.6 2.4;animation:r
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 .linkgrid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,220px) minmax(0,1fr);gap:20px;align-items:end;margin-top:14px}
 @media(max-width:720px){.linkgrid{grid-template-columns:minmax(0,1fr)}}
-.code{font-size:60px;line-height:1;color:var(--lime);letter-spacing:.06em}
+.code{font:600 56px/1 "IBM Plex Mono",monospace;color:var(--lime);letter-spacing:.04em}
 #linkPhone{font-size:16px;margin-top:4px}
 #linkArea{width:100%}
 section{margin-top:16px}
