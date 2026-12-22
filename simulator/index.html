@@ -38,29 +38,29 @@ input[type=range]{accent-color:var(--ink);width:100%;min-height:32px}
 label{color:var(--soft);font-size:14px}
 .hint{margin-top:26px;font-weight:600}
 .hint b{color:var(--red)}
-.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:14px}
-@media(max-width:900px){.maps{grid-template-columns:minmax(0,1fr);gap:28px}}
-.pane{border-top:3px solid var(--ink);padding-top:12px}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:14px}
+@media(max-width:900px){.maps{grid-template-columns:minmax(0,1fr)}}
+.pane{border:1px solid var(--rule);border-radius:8px;padding:18px}
 .mhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .tag{font-size:14px;color:var(--soft)}
 .figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 8px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
-.fig .num{font-size:clamp(26px,3vw,36px);line-height:1}
+.fig .num{font-size:clamp(22px,2.3vw,32px);line-height:1;white-space:nowrap}
 .fig span{display:block;font-size:13px;color:var(--soft);margin-top:4px;line-height:1.3}
-@media(max-width:520px){.figs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}}
+@media(max-width:520px){.figs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.pane,section{padding:14px}}
 svg.map{width:100%;height:auto;display:block;touch-action:manipulation}
 svg.map text{font:600 2.3px Archivo,Arial,sans-serif;fill:var(--soft);pointer-events:none}
 svg.map .hit{stroke:transparent;stroke-width:3.2;cursor:pointer}
 svg.map .node{cursor:pointer}
-svg.map .flow{stroke:var(--bg);stroke-opacity:.9;stroke-dasharray:.5 2.5;animation:run 1.2s linear infinite;pointer-events:none}
+svg.map .flow{stroke-opacity:.85;stroke-linecap:round;stroke-dasharray:.01 2.6;animation:run 1.2s linear infinite;pointer-events:none}
 @keyframes run{to{stroke-dashoffset:-6}}
 @media(prefers-reduced-motion:reduce){svg.map .flow{animation:none}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:12px}
 .legend i{display:inline-block;width:20px;height:4px;vertical-align:middle;margin-right:6px}
 .legend .sq{width:10px;height:10px;border-radius:2px}
-section{border-top:3px solid var(--ink);padding-top:14px;margin-top:48px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:48px}
+section{border:1px solid var(--rule);border-radius:8px;padding:18px;margin-top:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-top:20px}
 .grid2>section{margin-top:0}
-@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr);gap:0}.grid2>section+section{margin-top:48px}}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .trow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .trow input{flex:1 1 200px}
 #chart{width:100%;height:160px;display:block;margin-top:10px}
@@ -86,7 +86,7 @@ section{border-top:3px solid var(--ink);padding-top:14px;margin-top:48px}
 .code{font-size:64px;line-height:1;letter-spacing:.04em}
 #linkPhone{font-size:16px;margin-top:4px}
 #linkArea{width:100%}
-footer{margin-top:56px;padding:16px 0 40px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+footer{margin-top:20px;padding:16px 0 40px;color:var(--soft);font-size:14px}
 </style>
 </head>
 <body>

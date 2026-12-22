@@ -133,6 +133,7 @@
       const moving = up && st.load > 0.03;
       p.flow.style.display = moving ? '' : 'none';
       if (moving) p.flow.style.animationDuration = Math.max(0.35, 2.4 - st.load * 2) + 's';
+      if (moving) p.flow.style.stroke = color === 'var(--quiet)' ? 'var(--ink)' : 'var(--bg)';
     }
     for (const n of S.NODES) {
       const p = m.nodes[n.id];
