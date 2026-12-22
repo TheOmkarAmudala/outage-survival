@@ -10,6 +10,8 @@ object Prefs {
     private const val KEY_SIMULATOR = "simulator"
     private const val KEY_IMPORTANT = "important"
     private const val KEY_FOCUS = "focus"
+    private const val KEY_LINK_SERVER = "link_server"
+    private const val KEY_LINK_CODE = "link_code"
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -38,6 +40,14 @@ object Prefs {
 
     fun setFocus(ctx: Context, on: Boolean) {
         sp(ctx).edit().putBoolean(KEY_FOCUS, on).apply()
+    }
+
+    /** Simulator link: the relay's address and the room code (empty when not linked). */
+    fun linkServer(ctx: Context): String = sp(ctx).getString(KEY_LINK_SERVER, "") ?: ""
+    fun linkCode(ctx: Context): String = sp(ctx).getString(KEY_LINK_CODE, "") ?: ""
+
+    fun setLink(ctx: Context, server: String, code: String) {
+        sp(ctx).edit().putString(KEY_LINK_SERVER, server).putString(KEY_LINK_CODE, code).apply()
     }
 }
 

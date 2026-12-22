@@ -3,7 +3,7 @@
     <string name="app_name">Outage Survival</string>
 
     <!-- Main screen -->
-    <string name="kicker">AIOSNIS · v0.5</string>
+    <string name="kicker">AIOSNIS · v0.6</string>
     <string name="headline_a">Is it me,\n</string>
     <string name="headline_b">or is it </string>
     <string name="headline_c">them?</string>
@@ -131,4 +131,28 @@
     <string name="speed_big_focus">Background apps were using %1$s before you opened %2$s. Focus mode paused %3$d apps, so that share now goes to %2$s. Peak so far: %4$s.</string>
     <string name="focus_speed_idle">NOW ↓ %1$s</string>
     <string name="focus_speed_active">NOW ↓ %1$s · BEFORE FOCUS, BACKGROUND USED %2$s</string>
+
+    <!-- Simulator link -->
+    <string name="link_default_server"></string>
+    <string name="link_card_kicker">Simulator link  →</string>
+    <string name="link_card_title">Join the outage simulator</string>
+    <string name="link_card_off">Not linked. Tap to enter a room code.</string>
+    <string name="link_card_on">Linked to room %1$s.</string>
+    <string name="link_kicker">SIMULATOR LINK</string>
+    <string name="link_title">Bring this phone into the simulation.</string>
+    <string name="link_body">Open the outage simulator on a laptop and create a room. Type its 4-digit code here. When a judge breaks the network, this phone shows what happened to its area, and the simulator shows this phone\'s real speed.</string>
+    <string name="link_code_label">Room code</string>
+    <string name="link_code_hint">0000</string>
+    <string name="link_server_label">Simulator address</string>
+    <string name="link_server_hint">https://your-simulator.onrender.com</string>
+    <string name="link_connect">Join room</string>
+    <string name="link_disconnect">Leave room</string>
+    <string name="link_bad_input">Type the simulator address and the 4-digit room code.</string>
+    <string name="link_state_off">Not linked.</string>
+    <string name="link_state_joining">Joining the room…</string>
+    <string name="link_state_on">Linked to room %1$s · last contact %2$d s ago · %3$d alerts · ↓ %4$s</string>
+    <string name="link_what_kicker">What happens</string>
+    <string name="link_what_body">Once a second this phone sends its download speed, upload speed and delay to the simulator. When a service in this phone\'s area breaks or comes back, a note slides up at the bottom of the screen with the reason. If the simulator gives this phone priority, Focus mode switches on for your important apps.</string>
+    <string name="remote_label">SIMULATOR</string>
+    <string name="focus_remote_setup">The simulator gave this phone priority, but Focus mode isn\'t set up yet. Open Focus mode in the app and pick your important apps first.</string>
 </resources>

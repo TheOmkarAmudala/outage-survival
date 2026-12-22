@@ -73,6 +73,11 @@ svg.map .flow{stroke:#fff;stroke-opacity:.55;stroke-dasharray:.6 2.4;animation:r
 .batch .pair b{height:12px;border-radius:6px;display:block}
 @media(max-width:520px){.batch .row{grid-template-columns:minmax(0,1fr)}}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
+.linkgrid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,220px) minmax(0,1fr);gap:20px;align-items:end;margin-top:14px}
+@media(max-width:720px){.linkgrid{grid-template-columns:minmax(0,1fr)}}
+.code{font-size:60px;line-height:1;color:var(--lime);letter-spacing:.06em}
+#linkPhone{font-size:16px;margin-top:4px}
+#linkArea{width:100%}
 section{margin-top:16px}
 footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
 </style>
@@ -153,6 +158,25 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
     </section>
   </div>
 
+  <section class="card blue" id="linkCard">
+    <div class="trow" style="justify-content:space-between">
+      <h3>Phone link</h3>
+      <button id="linkBtn" class="go">Create a room</button>
+    </div>
+    <p class="note" id="linkNote">Create a room, then type its code in the Outage Survival app under Link to simulator. When something breaks, the phone shows what happened to its area.</p>
+    <div id="linkBody" hidden>
+      <div class="linkgrid">
+        <div><span class="tag">Room code</span><div class="num code" id="linkCode">----</div></div>
+        <div><label for="linkArea">The phone is in</label><select id="linkArea"></select></div>
+        <div><span class="tag">Phone</span><div id="linkPhone">Waiting for the phone to join…</div></div>
+      </div>
+      <div class="bar">
+        <button id="linkFocus">Give the phone priority</button>
+        <button id="linkTest">Send a test alert</button>
+      </div>
+    </div>
+  </section>
+
   <section class="card batch">
     <div class="trow" style="justify-content:space-between">
       <h3>100 seeded outage runs</h3>
@@ -164,6 +188,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
 
   <footer>Demands and capacities are a made-up sample city. Each tick is half a second. A link that runs above 100% for 1.5 s fails, and a crew repairs it 20 s later.</footer>
 </div>
+<script src="config.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>

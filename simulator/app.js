@@ -57,7 +57,7 @@
   let timer = null;
   function loop() {
     clearTimeout(timer);
-    if (world.playing) { advance(); render(); }
+    if (world.playing) { advance(); render(); phoneCheck(); }
     timer = setTimeout(loop, world.speed);
   }
 
@@ -99,6 +99,14 @@
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select({ kind: 'node', id: n.id }); } });
       parts.nodes[n.id] = { shape, label };
     }
+    // The linked phone, drawn beside its area when it's online.
+    const ph = el('g', { style: 'display:none', 'pointer-events': 'none' }, svg);
+    parts.phone = {
+      g: ph,
+      body: el('rect', { width: 2.6, height: 4.2, rx: 0.6, fill: '#c8ff2e' }, ph),
+      label: el('text', { 'text-anchor': 'start' }, ph),
+    };
+    parts.phone.label.style.fill = '#c8ff2e';
     maps[k] = parts;
   }
 
@@ -138,6 +146,14 @@
       p.shape.setAttribute('fill', fill);
       p.shape.setAttribute('stroke-width', selected ? 1.1 : 0.6);
       p.label.style.fill = down ? '#ff5b3a' : (n.kind === 'service' ? '#f6f3ea' : '');
+    }
+    const ph = m.phone, online = link.code && link.phone && link.phone.ageMs < 10000;
+    ph.g.style.display = online ? '' : 'none';
+    if (online) {
+      const a = S.NODE[link.area];
+      ph.body.setAttribute('x', a.x + 3); ph.body.setAttribute('y', a.y - 6.5);
+      ph.label.setAttribute('x', a.x + 6.4); ph.label.setAttribute('y', a.y - 3.6);
+      ph.label.textContent = 'Phone ↓ ' + human(link.phone.down || 0);
     }
   }
 
@@ -353,6 +369,115 @@
     chunk();
   }
 
+  // ---------- Phone link ----------
+  // Works only where the relay serves this page (window.RELAY). Inside Claude,
+  // pages can't reach outside servers, so the panel explains that instead.
+  // state: what the phone was last told per service; lastSent: last tick the live state matched it.
+  const link = { code: null, area: 'GCB', state: {}, lastSent: {}, focus: false, phone: null, poll: null };
+  const FRIENDLY = { E112: '112 Emergency', HOSP: 'Hospital services', UPI: 'UPI payments', BANK: 'Banking', VID: 'Video' };
+  function human(bps) {
+    if (bps >= 1048576) return (bps / 1048576).toFixed(1) + ' MB/s';
+    if (bps >= 1024) return Math.round(bps / 1024) + ' KB/s';
+    return Math.round(bps) + ' B/s';
+  }
+  async function api(path, body) {
+    const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    if (!r.ok) throw new Error('relay answered ' + r.status);
+    return r.json();
+  }
+  function sendEvent(ev) {
+    if (!link.code) return;
+    api('/api/room/' + link.code + '/events', ev).catch(() => {});
+  }
+
+  function drawPhone() {
+    const ph = link.phone;
+    let text = 'Waiting for the phone to join…';
+    if (ph && ph.ageMs < 10000) {
+      text = `Linked · ↓ ${human(ph.down || 0)} · ↑ ${human(ph.up || 0)}` +
+        (ph.lat ? ` · ${Math.round(ph.lat)} ms to the internet` : '') +
+        (ph.active ? ` · Focus: ${ph.active}` : ph.focus ? ' · Focus on' : '');
+    } else if (ph) text = `Phone last seen ${Math.round(ph.ageMs / 1000)} s ago`;
+    $('linkPhone').textContent = text;
+  }
+
+  async function pollPhone() {
+    try { link.phone = (await api('/api/room/' + link.code + '/phone')).phone; }
+    catch (e) { link.phone = null; }
+    drawPhone();
+  }
+
+  // After each live tick: tell the phone when a service in its area breaks or comes back.
+  function phoneCheck() {
+    if (!link.code) return;
+    const sm = world.sims.smart;
+    const areaName = S.NODE[link.area].name;
+    for (const svc of S.SERVICES) {
+      const f = sm.flows.find(x => x.src === link.area && x.dst === svc);
+      if (!f) continue;
+      // Tell the phone only when a change has lasted 1 s, so a blip that Smart fixes at once stays quiet.
+      if (link.state[svc] === undefined) { link.state[svc] = f.ok; link.lastSent[svc] = world.tick; continue; }
+      if (f.ok === link.state[svc]) { link.lastSent[svc] = world.tick; continue; }
+      if (world.tick - link.lastSent[svc] < 2) continue;
+      link.state[svc] = f.ok;
+      link.lastSent[svc] = world.tick;
+      const svcName = S.NODE[svc].name;
+      const why = sm.log.slice().reverse().find(x => x.tick >= world.tick - 8 && x.text.includes(areaName) && x.text.includes(svcName));
+      let body;
+      if (why) body = why.text;
+      else if (sm.downNodes.has(link.area)) body = `${areaName}'s network is offline, so nothing can reach it.`;
+      else if (sm.downNodes.has(svc)) body = `${svcName} itself is offline. No route can fix that.`;
+      else if (f.ok) body = `Smart found a route with room. Delay is now ${Math.round(f.lat)} ms.`;
+      else if (!S.reachable(sm, link.area, svc)) {
+        const last = world.scnEvents.concat(world.userEvents).filter(e => e.tick <= world.tick).sort((a, b) => b.tick - a.tick)[0];
+        body = `Every route from ${areaName} to ${svcName} is broken${last ? ' after this: ' + describe(last) : '.'} No rerouting can help until a link comes back.`;
+      } else body = `Routes exist, but they're full. Smart is giving critical traffic the room first.`;
+      sendEvent({
+        type: 'alert', service: svc, area: link.area, ok: f.ok, tick: world.tick,
+        title: f.ok ? `${FRIENDLY[svc]} back in ${areaName}` : `${FRIENDLY[svc]} down in ${areaName}`,
+        body,
+      });
+    }
+  }
+
+  function setupLink() {
+    $('linkArea').innerHTML = S.AREAS.map(id => `<option value="${id}">${esc(S.NODE[id].name)}</option>`).join('');
+    $('linkArea').value = link.area;
+    if (!window.RELAY) {
+      $('linkBtn').hidden = true;
+      $('linkNote').textContent = 'The phone link works on the hosted copy of this simulator, because pages inside Claude can\'t reach outside servers. Everything else works here.';
+      return;
+    }
+    $('linkBtn').addEventListener('click', async () => {
+      $('linkBtn').disabled = true;
+      try {
+        link.code = (await api('/api/room', {})).code;
+        link.state = {}; link.lastSent = {};
+        $('linkCode').textContent = link.code;
+        $('linkBody').hidden = false;
+        $('linkBtn').textContent = 'New room';
+        clearInterval(link.poll);
+        link.poll = setInterval(pollPhone, 1000);
+        pollPhone();
+      } catch (e) {
+        $('linkNote').textContent = 'Couldn\'t reach the relay: ' + e.message + '. Try again in a moment.';
+      }
+      $('linkBtn').disabled = false;
+    });
+    $('linkArea').addEventListener('change', e => { link.area = e.target.value; link.state = {}; render(); });
+    $('linkFocus').addEventListener('click', () => {
+      link.focus = !link.focus;
+      sendEvent({
+        type: 'focus', on: link.focus,
+        title: link.focus ? 'The simulator gave this phone priority' : 'Priority switched off',
+        body: link.focus ? 'Focus mode is on: your important apps get all the internet while they\'re open.' : 'Every app shares the internet again.',
+      });
+      $('linkFocus').textContent = link.focus ? 'Take priority back' : 'Give the phone priority';
+      $('linkFocus').className = link.focus ? 'go' : '';
+    });
+    $('linkTest').addEventListener('click', () => sendEvent({ type: 'alert', title: 'Test from the simulator', body: 'If you can read this, the phone link works.' }));
+  }
+
   // ---------- Wire up ----------
   $('scenario').innerHTML = [['free', 'No scenario: break things yourself']]
     .concat(Object.entries(S.SCENARIOS).map(([k, v]) => [k, v.name]))
@@ -370,7 +495,7 @@
   });
   $('stepBtn').addEventListener('click', () => {
     if (world.playing) $('play').click();
-    advance(); render();
+    advance(); render(); phoneCheck();
   });
   $('speed').addEventListener('change', e => { world.speed = +e.target.value; });
   $('runScn').addEventListener('click', () => {
@@ -405,6 +530,7 @@
   buildMap('baseline');
   buildMap('smart');
   buildServices();
+  setupLink();
 
   // Keep the session through a page update.
   const boot = saved => {

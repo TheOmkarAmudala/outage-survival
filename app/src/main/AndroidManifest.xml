@@ -35,7 +35,8 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Aiosnis">
+        android:theme="@style/Theme.Aiosnis"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"
@@ -53,6 +54,11 @@
         <activity
             android:name=".FocusActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".LinkActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Focus mode: a VPN that stays on the phone and only drops paused apps' traffic. -->
         <service

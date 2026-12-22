@@ -40,6 +40,39 @@ class WatchService : Service() {
         }
     }
 
+    private val linkWorker = Executors.newSingleThreadExecutor()
+    @Volatile private var linkBusy = false
+
+    /** Once a second: trade readings and events with the web simulator, if linked. */
+    private val linkTick = object : Runnable {
+        override fun run() {
+            if (!linkBusy && SimLink.linked(this@WatchService)) {
+                linkBusy = true
+                linkWorker.execute {
+                    val events = try { SimLink.poll(this@WatchService) } finally { linkBusy = false }
+                    if (events.isNotEmpty()) main.post { events.forEach(::onSimEvent) }
+                }
+            }
+            main.postDelayed(this, 1000)
+        }
+    }
+
+    private fun onSimEvent(e: SimLink.Event) {
+        when (e.type) {
+            "alert" -> note.show(Verdict.Remote(e.title, e.body, e.title.contains(" back ")))
+            "focus" -> {
+                val ready = Prefs.important(this).isNotEmpty() && android.net.VpnService.prepare(this) == null
+                if (e.on && !ready) {
+                    note.show(Verdict.Remote(e.title, getString(R.string.focus_remote_setup), false))
+                    return
+                }
+                Prefs.setFocus(this, e.on)
+                if (!e.on) FocusVpnService.apply(this, null)
+                note.show(Verdict.Remote(e.title, e.body, e.on))
+            }
+        }
+    }
+
     private val tick = object : Runnable {
         override fun run() {
             poll()
@@ -54,6 +87,7 @@ class WatchService : Service() {
         goForeground()
         main.post(tick)
         main.post(speedTick)
+        main.post(linkTick)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
@@ -62,6 +96,8 @@ class WatchService : Service() {
         running = false
         main.removeCallbacks(tick)
         main.removeCallbacks(speedTick)
+        main.removeCallbacks(linkTick)
+        linkWorker.shutdownNow()
         note.hide()
         FocusVpnService.apply(this, null)
         worker.shutdownNow()

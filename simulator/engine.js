@@ -246,7 +246,12 @@
       const got = f.parts.reduce((a, p) => a + p.rate, 0);
       const was = s.prevRate?.[f.id] ?? got;
       if (f.cls !== 'best') {
-        if (!main && prev) notes.push({ cls: f.cls, text: `No path with room for ${NODE[f.src].name} → ${NODE[f.dst].name} within ${CLASSES[f.cls].maxLat} ms. Kept trying every tick.` });
+        if (!main && prev) notes.push({
+          cls: f.cls,
+          text: reachable(s, f.src, f.dst)
+            ? `No path with room for ${NODE[f.src].name} → ${NODE[f.dst].name} within ${CLASSES[f.cls].maxLat} ms. Trying again every half second.`
+            : `No working route left from ${NODE[f.src].name} to ${NODE[f.dst].name}. It reconnects as soon as a link comes back.`,
+        });
         else if (main && prev && main.path.links.join() !== prev.links.join()) {
           const gone = prev.links.find(lid => s.view.has(lid));
           const why = gone ? `because ${linkName(gone)} is down` : 'because the old path ran out of room';
@@ -439,9 +444,15 @@
     return res;
   }
 
+  // Is there any working route at all, ignoring how full links are?
+  function reachable(s, src, dst) {
+    if (s.downNodes.has(src) || s.downNodes.has(dst)) return false;
+    return !!shortest(src, dst, l => linkUp(s, l.id), s.downNodes);
+  }
+
   const api = {
     CLASSES, DEMAND, NODES, LINKS, NODE, LINK, AREAS, SERVICES, TICK_S, HEADROOM, DETECT,
-    SCENARIOS, rng, createSim, apply, step, recoveryTime, runHeadless, linkName, linkUp, capOf,
+    SCENARIOS, rng, createSim, apply, step, recoveryTime, runHeadless, linkName, linkUp, capOf, reachable,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Sim = api;

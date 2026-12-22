@@ -157,6 +157,15 @@ class BottomNote(private val ctx: Context) {
                 }
             }
 
+            is Verdict.Remote -> {
+                dot.background.mutate().setTint(res.getColor(if (verdict.good) R.color.lime else R.color.coral, null))
+                label.text = ctx.getString(R.string.remote_label)
+                title.text = verdict.title
+                body.text = verdict.body
+                readings.visibility = View.GONE
+                action.visibility = View.GONE
+            }
+
             Verdict.AllFine -> Unit
         }
     }

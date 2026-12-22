@@ -1,0 +1,9 @@
+# Hosts the web simulator and the phone relay together on Render's free plan.
+services:
+  - type: web
+    name: aiosnis-simulator
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node relay/server.js
+    healthCheckPath: /healthz

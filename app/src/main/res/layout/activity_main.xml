@@ -95,6 +95,38 @@
                 android:layout_marginTop="10dp"
                 android:gravity="center" />
 
+            <!-- Simulator link entry -->
+            <LinearLayout
+                android:id="@+id/linkCard"
+                style="@style/Block"
+                android:background="@drawable/block_cobalt"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <TextView
+                    style="@style/Kicker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/link_card_kicker"
+                    android:textColor="@color/blue_soft" />
+
+                <TextView
+                    style="@style/RowTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/link_card_title"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/linkCardState"
+                    style="@style/Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
             <!-- Focus mode entry -->
             <LinearLayout
                 android:id="@+id/focusCard"

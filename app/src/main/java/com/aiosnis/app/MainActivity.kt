@@ -76,6 +76,9 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.focusCard).setOnClickListener {
             startActivity(Intent(this, FocusActivity::class.java))
         }
+        findViewById<View>(R.id.linkCard).setOnClickListener {
+            startActivity(Intent(this, LinkActivity::class.java))
+        }
     }
 
     override fun onResume() {
@@ -163,6 +166,10 @@ class MainActivity : Activity() {
                 else -> R.string.focus_card_off
             }
         )
+
+        findViewById<TextView>(R.id.linkCardState).text =
+            if (SimLink.linked(this)) getString(R.string.link_card_on, Prefs.linkCode(this))
+            else getString(R.string.link_card_off)
 
         statusLine.text = getString(
             when {

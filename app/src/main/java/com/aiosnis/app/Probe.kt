@@ -32,6 +32,9 @@ sealed class Verdict {
     /** Simulator mode: always says the connection is low and suggests another app. */
     data class Simulated(val appName: String, val altName: String, val altPkg: String?) : Verdict()
 
+    /** A message from the linked web simulator. */
+    data class Remote(val title: String, val body: String, val good: Boolean) : Verdict()
+
     object AllFine : Verdict()
 
     companion object {
